@@ -498,6 +498,12 @@ body.locked{overflow:hidden}
 .lx{min-height:42px;border:1.5px solid #e3c77a;border-radius:999px;background:#fffaf0;color:#8a6a24;font:700 15px "Cairo",sans-serif;cursor:pointer}
 .lx[hidden]{display:none}
 .lby{margin-top:6px;padding-top:10px;border-top:1px solid #f0e6cc;direction:ltr;font:700 12px/1 "Cairo",sans-serif;letter-spacing:.12em;color:#b08a35}
+.lcard{width:min(350px,100%);padding:22px 22px 18px;gap:7px;border-radius:22px}
+.lcard .llogo{width:68px}.lcard h1{font-size:19px}.lcard .lsub{font-size:13.5px;margin-bottom:4px}
+.lcard label{font-size:13px;margin-top:2px}.lcard select,.lcard input{min-height:44px;border-radius:12px}
+.lerr{min-height:16px;font-size:13px}.lnote{font-size:11.5px}
+@media(max-width:480px){.login{padding:14px}.lcard{width:min(330px,100%);padding:18px 16px 14px;gap:6px}.lcard .llogo{width:56px}.lcard h1{font-size:17px}.lcard select,.lcard input{min-height:42px}.lgo{min-height:42px;min-width:160px}}
+@media(max-height:620px){.login{align-items:flex-start}}
 .lnote{font:500 12.5px "Tajawal",sans-serif;color:#6b7f8e;margin-top:4px}
 @media(max-width:700px){html body .stb{padding:0 8px;font-size:12.5px;gap:4px;max-width:none;min-width:0}html body .stb svg{display:none}html body .stb.lk span::before{font-size:10px}}
 @media(max-width:400px){html body .stb{font-size:11.5px;padding:0 6px}}
@@ -578,7 +584,7 @@ body.locked{overflow:hidden}
   <div class="lerr" id="lErr" role="alert"></div>
   <button class="lgo" id="lGo" type="submit">تسجيل الدخول</button>
   <button class="lx" id="lX" type="button" hidden>إلغاء</button>
-  <small class="lnote">محتوى كل مرحلة مشفّر، ولا يُفتح إلا بكلمة المرور الخاصة بها.</small>
+  <small class="lnote">المحتوى مشفّر بكلمة مرور كل مرحلة.</small>
   <div class="lby">BY : MOHAMED ELKHOULI</div>
 </form></div>
 <script src="data/pri.js"></script><script src="data/mid.js"></script><script src="data/sec.js"></script>
