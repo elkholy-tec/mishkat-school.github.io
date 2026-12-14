@@ -488,11 +488,12 @@ body.locked{overflow:hidden}
 .lcard h1{margin:0;font:800 22px/1.4 "Cairo",sans-serif;color:#0f4c75}
 .lcard .lsub{margin:0 0 8px;font:500 15px "Tajawal",sans-serif;color:#9a7a33}
 .lcard label{font:700 14px "Cairo",sans-serif;color:#12324a;text-align:right;margin-top:4px}
+.lcard select:invalid{color:#8a9aa6}.lcard select option{color:#12324a}
 .lcard select,.lcard input{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid #cfe0ec;border-radius:14px;padding:0 14px;font:600 16px "Tajawal",sans-serif;color:#12324a;background:#f7fbfe;text-align:right}
 .lcard select:focus,.lcard input:focus{outline:none;border-color:#1f78b4;box-shadow:0 0 0 3px rgba(31,120,180,.18)}
 .lcard input{direction:ltr;text-align:center;letter-spacing:.2em}
 .lerr{min-height:20px;font:700 14px "Tajawal",sans-serif;color:#b3261e}
-.lgo{min-height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#0f4c75,#1f78b4);color:#fff;font:800 17px "Cairo",sans-serif;cursor:pointer;box-shadow:inset 0 -3px 0 #e3c77a}
+.lgo{align-self:center;min-width:180px;padding:0 30px;margin-top:2px;min-height:44px;font-size:15px !important;border:0;border-radius:999px;background:linear-gradient(135deg,#0f4c75,#1f78b4);color:#fff;font:800 17px "Cairo",sans-serif;cursor:pointer;box-shadow:inset 0 -3px 0 #e3c77a}
 .lgo:disabled{opacity:.7;cursor:progress}
 .lx{min-height:42px;border:1.5px solid #e3c77a;border-radius:999px;background:#fffaf0;color:#8a6a24;font:700 15px "Cairo",sans-serif;cursor:pointer}
 .lx[hidden]{display:none}
@@ -569,13 +570,13 @@ body.locked{overflow:hidden}
 
 <div class="login" id="login"><form class="lcard" id="lForm" autocomplete="off">
   <img class="llogo" id="lLogo" alt="شعار مدارس المشكاة الأهلية">
-  <h1>ملف التميز المدرسي ١٤٤٨هـ</h1><p class="lsub">مدارس المشكاة الأهلية</p>
+  <h1>التميز المدرسي ١٤٤٨هـ</h1><p class="lsub">مدارس المشكاة الأهلية</p>
   <label for="lSt">اختر المرحلة</label>
-  <select id="lSt"><option value="pri">المرحلة الابتدائية</option><option value="mid">المرحلة المتوسطة</option><option value="sec" selected>المرحلة الثانوية</option><option value="admin">مدير النظام</option></select>
+  <select id="lSt" required><option value="" disabled selected hidden>اختر المرحلة</option><option value="pri">المرحلة الابتدائية</option><option value="mid">المرحلة المتوسطة</option><option value="sec">المرحلة الثانوية</option><option value="admin">مدير النظام</option></select>
   <label for="lPw">كلمة المرور</label>
   <input id="lPw" type="password" autocomplete="current-password">
   <div class="lerr" id="lErr" role="alert"></div>
-  <button class="lgo" id="lGo" type="submit">دخول</button>
+  <button class="lgo" id="lGo" type="submit">تسجيل الدخول</button>
   <button class="lx" id="lX" type="button" hidden>إلغاء</button>
   <small class="lnote">محتوى كل مرحلة مشفّر، ولا يُفتح إلا بكلمة المرور الخاصة بها.</small>
   <div class="lby">BY : MOHAMED ELKHOULI</div>
@@ -608,13 +609,13 @@ async function openEnc(h){const i=h.indexOf('#page='),path=decodeURI(i<0?h:h.sli
    u=BL[r[1]]=URL.createObjectURL(new Blob([pt],{type:MT[ext]||'application/octet-stream'}))}
   if(w)w.location.href=u+frag;else location.href=u+frag}catch(_){if(w)w.close();toast('تعذّر فتح الشاهد، حاول مرة أخرى.')}}
 const LG=document.getElementById('login');let lWant='sec';
-function openLogin(st){lWant=st||'sec';const sel=document.getElementById('lSt');sel.value=lWant;document.getElementById('lErr').textContent='';document.getElementById('lPw').value='';
+function openLogin(st){lWant=st||'sec';const sel=document.getElementById('lSt');sel.value=st||'';document.getElementById('lErr').textContent='';document.getElementById('lPw').value='';
  document.getElementById('lX').hidden=!Object.keys(S).length;LG.hidden=false;document.body.classList.add('locked');document.title='ملف التميز - مدارس المشكاة الأهلية';setTimeout(()=>document.getElementById('lPw').focus(),60)}
 function closeLogin(){LG.hidden=true;document.body.classList.remove('locked')}
 function goStage(st){const nh=st==='sec'?'':'#'+st;if((location.hash||'')===nh||(location.hash==='#'&&!nh))route();else location.hash=nh}
 document.getElementById('lForm').addEventListener('submit',async e=>{e.preventDefault();const who=document.getElementById('lSt').value,pw=document.getElementById('lPw').value,b=document.getElementById('lGo'),er=document.getElementById('lErr');
- if(!pw){er.textContent='اكتب كلمة المرور.';return}b.disabled=true;b.textContent='جارٍ التحقق…';er.textContent='';
- let ok=[];try{ok=await unlock(who,pw)}catch(_){}b.disabled=false;b.textContent='دخول';
+ if(!who){er.textContent='اختر المرحلة أولاً.';return}if(!pw){er.textContent='اكتب كلمة المرور.';return}b.disabled=true;b.textContent='جارٍ التحقق…';er.textContent='';
+ let ok=[];try{ok=await unlock(who,pw)}catch(_){}b.disabled=false;b.textContent='تسجيل الدخول';
  if(!ok.length){er.textContent='كلمة المرور غير صحيحة.';document.getElementById('lPw').select();return}
  if(who==='admin')try{sessionStorage.setItem('mka','1')}catch(_){}
  closeLogin();goStage(who==='admin'?(S[lWant]?lWant:'sec'):who)});
@@ -701,7 +702,7 @@ function ind(k){
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#homeBtn').hidden=id==='vHome';$('#backBtn').hidden=id==='vHome';scrollTo(0,0)}
 function route(){const h=location.hash;let m;
  const pm=h.match(/^#(mid|pri)(?:-|$)/),st=pm?pm[1]:'sec';
- if(!S[st])return openLogin(st);
+ if(!S[st])return openLogin(pm||Object.keys(S).length?st:null);
  closeLogin();setStage(st);if(st==='pri')return show('vSoon');
  const hh=st==='mid'?'#'+h.slice(5):h;
  if(h==='#mid-files')return mfiles();
