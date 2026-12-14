@@ -501,7 +501,11 @@ body.locked{overflow:hidden}
 .lcard{width:min(350px,100%);padding:22px 22px 18px;gap:7px;border-radius:22px}
 .lcard .llogo{width:68px}.lcard h1{font-size:19px}.lcard .lsub{font-size:13.5px;margin-bottom:4px}
 .lcard label{font-size:13px;margin-top:2px}.lcard select,.lcard input{min-height:44px;border-radius:12px}
-.lerr{min-height:16px;font-size:13px}.lnote{font-size:11.5px}
+.lerr{min-height:16px;font-size:13px}.lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}.lrow label{margin:0}
+.linst{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border:1.3px solid #e3c77a;border-radius:999px;background:#fffaf0;color:#8a6a24;font:700 11.5px "Cairo",sans-serif;cursor:pointer;white-space:nowrap}
+.linst svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.linst[hidden]{display:none}body.locked .ios{z-index:10001;top:auto !important;bottom:20px !important}
+.lnote{font-size:11.5px}
 @media(max-width:480px){.login{padding:14px}.lcard{width:min(330px,100%);padding:18px 16px 14px;gap:6px}.lcard .llogo{width:56px}.lcard h1{font-size:17px}.lcard select,.lcard input{min-height:42px}.lgo{min-height:42px;min-width:160px}}
 @media(max-height:620px){.login{align-items:flex-start}}
 .lnote{font:500 12.5px "Tajawal",sans-serif;color:#6b7f8e;margin-top:4px}
@@ -577,7 +581,7 @@ body.locked{overflow:hidden}
 <div class="login" id="login"><form class="lcard" id="lForm" autocomplete="off">
   <img class="llogo" id="lLogo" alt="شعار مدارس المشكاة الأهلية">
   <h1>التميز المدرسي ١٤٤٨هـ</h1><p class="lsub">مدارس المشكاة الأهلية</p>
-  <label for="lSt">اختر المرحلة</label>
+  <div class="lrow"><label for="lSt">اختر المرحلة</label><button type="button" class="linst" id="lInst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>حمّل التطبيق</button></div>
   <select id="lSt" required><option value="" disabled selected hidden>اختر المرحلة</option><option value="pri">المرحلة الابتدائية</option><option value="mid">المرحلة المتوسطة</option><option value="sec">المرحلة الثانوية</option><option value="admin">مدير النظام</option></select>
   <label for="lPw">كلمة المرور</label>
   <input id="lPw" type="password" autocomplete="current-password">
@@ -627,6 +631,7 @@ document.getElementById('lForm').addEventListener('submit',async e=>{e.preventDe
  closeLogin();goStage(who==='admin'?(S[lWant]?lWant:'sec'):who)});
 document.getElementById('lX').onclick=()=>{closeLogin();goStage(STAGE&&S[STAGE]?STAGE:Object.keys(S)[0])};
 document.getElementById('outBtn').onclick=()=>{try{sessionStorage.removeItem('mkk');sessionStorage.removeItem('mka')}catch(_){}location.hash='';location.reload()};
+{const li=document.getElementById('lInst');if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)li.hidden=true;li.addEventListener('click',e=>{e.stopPropagation();document.getElementById('instBtn').click()})}
 document.getElementById('lLogo').src=document.querySelector('#brand img').src;
 async function init(){try{const k=JSON.parse(sessionStorage.getItem('mkk')||'{}');for(const s in k){try{await openWith(s,b64(k[s]))}catch(_){}}}catch(_){}tabs();route()}
 let STAGE=null;const PF=()=>STAGE&&STAGE!=="sec"?STAGE+"-":"";
