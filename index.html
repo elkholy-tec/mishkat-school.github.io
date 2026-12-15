@@ -513,6 +513,28 @@ footer .fby{display:block;margin-top:6px;direction:ltr;font:700 11.5px "Cairo",s
 @media(max-width:700px){html body .stb{padding:0 8px;font-size:12.5px;gap:4px;max-width:none;min-width:0}html body .stb svg{display:none}html body .stb.lk span::before{font-size:10px}}
 @media(max-width:400px){html body .stb{font-size:11.5px;padding:0 6px}}
 .stb.lk span::before{content:"🔒";font-size:12px;margin-inline-end:4px;opacity:.75}
+/* ===== توحيد الأزرار + زر الرجوع يمين الصفحة (2026-12-15) ===== */
+html body header.top .acts .btn.hb{box-sizing:border-box;height:46px;min-height:46px;min-width:0;padding:0 18px;border-radius:999px;gap:8px;justify-content:center;align-items:center;white-space:nowrap;font:800 15px/1 "Cairo","Tajawal",sans-serif}
+html body header.top .acts .btn.hb span{display:block;line-height:1}
+html body header.top .acts .btn.hb svg{width:20px;height:20px;flex:none}
+html body .backb{left:auto;right:max(1.6vw,14px);box-sizing:border-box;height:50px;min-height:50px;min-width:112px;padding:0 20px;gap:8px;justify-content:center;align-items:center;font:800 16px/1 "Cairo","Tajawal",sans-serif;white-space:nowrap}
+html body .backb span{display:block;line-height:1}
+html body .backb svg{width:20px;height:20px;flex:none;display:block}
+html body .home .dlb{box-sizing:border-box;min-height:72px;padding:12px 18px;border-radius:16px}
+html body .home .dlb em{min-width:4.8em;text-align:center;flex:none;box-sizing:border-box}
+html body .home .cta{box-sizing:border-box;min-height:84px;border-radius:16px}
+html body .stb{box-sizing:border-box}
+@media(min-width:701px){html body .stb{height:54px;min-height:54px}}
+@media(max-width:1000px) and (min-width:701px){html body header.top .acts .btn.hb{height:42px;min-height:42px;padding:0 13px;font-size:13.5px}}
+@media(max-width:700px){
+ html body .backb{right:12px;left:auto;height:46px;min-height:46px;min-width:100px;padding:0 16px;font-size:15px}
+ html body header.top .acts .btn.hb{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%}
+ html body header.top .acts .btn.hb span{display:none}
+ html body .stb{height:44px;min-height:44px}
+ html body .home .dlb{min-height:76px;padding:12px 16px}
+ html body .home .cta{min-height:88px}
+ html body .btn.hb2{min-height:48px}
+}
 </style>
 </head>
 <body>
@@ -574,7 +596,7 @@ footer .fby{display:block;margin-top:6px;direction:ltr;font:700 11.5px "Cairo",s
   </div>
 </main>
 <div class="toast" id="toast"></div>
-<button class="backb" id="backBtn" hidden aria-label="رجوع للصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>رجوع</button>
+<button class="backb" id="backBtn" hidden aria-label="رجوع للصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><span>رجوع</span></button>
 <div class="inst" id="inst" hidden role="region" aria-label="تثبيت المنصة"><img alt=""><b>ثبّت المنصة على جوالك</b><button class="go" id="instGo">تثبيت</button><button class="x" id="instX" aria-label="إغلاق">×</button></div>
 <div class="ios" id="iosTip" hidden>للتثبيت على الآيفون: اضغط زر <b>المشاركة</b> ⬆️ أسفل المتصفح، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
 <footer><b>ثانوية المشكاة الأهلية</b><small>قسم الحاسب الآلي والتقنية الرقمية بالمدارس</small><span class="fby">BY : MOHAMED ELKHOULI</span></footer>
@@ -711,7 +733,7 @@ function ind(k){
  show('vInd');
 }
 
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#homeBtn').hidden=id==='vHome';$('#backBtn').hidden=id==='vHome';scrollTo(0,0)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));const hm=id==='vHome'||id==='vSoon';$('#homeBtn').hidden=hm;$('#backBtn').hidden=hm;scrollTo(0,0)}
 function route(){const h=location.hash;let m;
  const pm=h.match(/^#(mid|pri)(?:-|$)/),st=pm?pm[1]:'sec';
  if(!S[st])return openLogin(pm||Object.keys(S).length?st:null);
