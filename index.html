@@ -703,7 +703,7 @@ function dom(k){
  const d=D[k];
  $('#vDom').style.setProperty('--c',d.c);
  $('#vDom').innerHTML=`<div class="ihead" style="background:radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(115deg,${d.c} 0%,${d.c}d0 100%)"><img class="wm" src="${LOGO}" alt=""><div class="in">
-  <div class="crumb">المجال ${ord[k]} من أربعة مجالات</div><h2>${esc(d.n)}</h2><p>${`نسبة التحقق في التقويم الذاتي: <b>${esc(d.p)}</b> · مستوى ${d.lv||"التميز"}`}</p></div></div>
+  <div class="crumb">المجال ${ord[k]} من أربعة مجالات</div><h2>${esc(d.n)}</h2><p>${d.ph?esc(d.ph):`نسبة التحقق في التقويم الذاتي: <b>${esc(d.p)}</b> · مستوى ${d.lv||"التميز"}`}</p></div></div>
   <div class="tabs">${D.map((x,j)=>`<button class="btn${j===k?' on':''}" data-dom="${j}" style="--c:${x.c}"><i></i>${esc(x.n)}</button>`).join('')}</div>
   <div class="wrap">${d.plan?`<section class="mplan"><h3>خطة التحسين ١٤٤٨هـ: من الدرجة الحالية إلى المستهدفة</h3><div class="mpg">${d.plan.map(p=>`<a class="mpi" href="${encodeURI(DIR+p.f)}#page=${p.pg}" target="_blank" rel="noopener" data-ev><b>${esc(p.n)}</b><span class="mpv"><em>${p.c}</em><i>←</i><strong>١٠٠٪</strong></span><span class="mpin">${p.ini.map(n=>`<u>«${esc(n)}»</u>`).join("")}</span><small>المستوى الحالي: الانطلاق · المستهدف: التميز</small></a>`).join("")}</div></section>`:""}${d.s.map((s,j)=>`<section class="sec" id="std-${j}"><div class="sech"><h3>المعيار ${ord[j]}: ${esc(s.n)}</h3><span class="pc">${esc(s.p)}</span></div>
    <div class="grid">${cnt(k,j).map(x=>{const i=I.indexOf(x);return`<button class="card" data-i="${i}"><span class="code">المؤشر ${esc(x.code)}</span><h4>${esc(x.sh)}</h4><p>${esc(x.t)}</p><span class="meta">${x.pc?`<b class="ipc">${esc(x.pc)}</b> · `:""}${ar(x.e.length)} شاهداً${x.st.length?' · '+esc(x.st[0][0])+' '+esc(x.st[0][1]):''}</span></button>`}).join('')}</div></section>`).join('')}</div>`;
@@ -715,7 +715,7 @@ function bars(b){if(!b)return'';const mx=b.pct?100:Math.max(...b.r.map(r=>r[1]))
 
 function ind(k){
  const x=I[k],d=D[x.d],s=d.s[x.s],same=I.filter(y=>y.d===x.d);
- const st=(x.pc?[[x.pc,'نسبة المؤشر في التقويم الذاتي']]:x.st).concat([[s.p,'نسبة تحقق المعيار'],[ar(x.e.length),STAGE==='mid'?'رابطاً للشواهد':'شاهداً موثقاً']]);
+ const st=(x.pc?[[x.pc,'نسبة المؤشر في التقويم الذاتي']]:x.st).concat([[s.p,s.pl||'نسبة تحقق المعيار'],[ar(x.e.length),STAGE==='mid'?'رابطاً للشواهد':'شاهداً موثقاً']]);
  $('#vInd').style.setProperty('--c',d.c);
  $('#vInd').innerHTML=`<div class="ihead" style="background:radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(115deg,${d.c} 0%,${d.c}d0 100%)"><img class="wm" src="${LOGO}" alt=""><div class="in">
   <div class="crumb"><a href="#${PF()}dom-${x.d}">${esc(d.n)}</a> · المعيار ${ord[x.s]}: ${esc(s.n)} · المؤشر (${esc(x.code)})</div>
@@ -737,9 +737,10 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.togg
 function route(){const h=location.hash;let m;
  const pm=h.match(/^#(mid|pri)(?:-|$)/),st=pm?pm[1]:'sec';
  if(!S[st])return openLogin(pm||Object.keys(S).length?st:null);
- closeLogin();setStage(st);if(st==='pri')return show('vSoon');
- const hh=st==='mid'?'#'+h.slice(5):h;
- if(h==='#mid-files')return mfiles();
+ closeLogin();setStage(st);if(st==='pri'&&S.pri.soon)return show('vSoon');
+ const hh=st!=='sec'?'#'+h.slice(5):h;
+ if(h==='#mid-files')return mfiles('mid');
+ if(h==='#pri-files')return mfiles('pri');
  if(m=hh.match(/^#ind-(\d+)$/)){if(I[+m[1]])return ind(+m[1])}
  if(m=hh.match(/^#dom-(\d)(?:-(\d))?$/)){if(D[+m[1]]){dom(+m[1]);if(m[2]!=null){const e=document.getElementById('std-'+m[2]);if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),60)}return}}
  if(h==='#guide')return guide();
@@ -761,9 +762,10 @@ function homeTexts(){const u=UI;
  if(u.doc)document.title=u.doc;
  {const w=document.querySelector('#welcome p.big');if(w)w.dataset.t=u.welcome||w.dataset.t}
  setTimeout(()=>dispatchEvent(new Event('resize')),30)}
-function mfiles(){const F=S.mid.FILES,grp=[['ملفات المجالات والخطط',F.filter(f=>!f.includes('/'))],['التراخيص',F.filter(f=>f.startsWith('07-'))],['خطة التحسين والخطط العلاجية لنافس',F.filter(f=>f.startsWith('08-'))],['نماذج الإرشاد الطلابي',F.filter(f=>f.startsWith('09-'))]];
+function mfiles(sg){const Pm=S[sg||'mid'],F=Pm.FILES,grp=Pm.fg?Pm.fg.map(([n,p])=>[n,F.filter(f=>f.startsWith(p))]):[['ملفات المجالات والخطط',F.filter(f=>!f.includes('/'))],['التراخيص',F.filter(f=>f.startsWith('07-'))],['خطة التحسين والخطط العلاجية لنافس',F.filter(f=>f.startsWith('08-'))],['نماذج الإرشاد الطلابي',F.filter(f=>f.startsWith('09-'))]];
  const nm=f=>f.replace(/^.*\//,'').replace(/\.(pdf|PDF|jpeg)$/,'').replace(/^\d+-/,'').replace(/[-_]/g,' ').trim();
- $('#mfGrid').innerHTML=grp.map((g,k)=>`<section class="gsec" style="--c:${['#0f4c75','#b08a35','#1f78b4','#9a7a33'][k]}"><h3><i>${ar(k+1)}</i>${g[0]}<small>${ar(g[1].length)} ${g[1].length<11?'ملفات':'ملفاً'}</small></h3><ul class="gl">${g[1].map(f=>`<li><a href="${encodeURI(S.mid.DIR+f)}" target="_blank" rel="noopener" data-ev><span class="ft${/jpeg$/.test(f)?' jpg':''}">${/jpeg$/.test(f)?'صورة':'PDF'}</span><span>${esc(nm(f))}</span></a></li>`).join('')}</ul></section>`).join('');
+ $('#mfGrid').innerHTML=grp.map((g,k)=>`<section class="gsec" style="--c:${['#0f4c75','#b08a35','#1f78b4','#9a7a33'][k]}"><h3><i>${ar(k+1)}</i>${g[0]}<small>${ar(g[1].length)} ${g[1].length<11?'ملفات':'ملفاً'}</small></h3><ul class="gl">${g[1].map(f=>`<li><a href="${encodeURI(Pm.DIR+f)}" target="_blank" rel="noopener" data-ev><span class="ft${/jpeg$/.test(f)?' jpg':''}">${/jpeg$/.test(f)?'صورة':'PDF'}</span><span>${esc(nm(f))}</span></a></li>`).join('')}</ul></section>`).join('');
+ {const v=$('#vMFiles'),H=Pm.fh||['متوسطة المشكاة الأهلية ١٤٤٨هـ','الملفات الداعمة','الخطة التشغيلية وملف الإرشاد الطلابي والتراخيص وخطط التحسين والخطط العلاجية لاختبارات نافس.'],a=v.querySelector('.crumb a');a.href='#'+(sg||'mid');a.textContent=sg==='pri'?'المرحلة الابتدائية':'المرحلة المتوسطة';a.nextSibling.textContent=' · '+H[0];v.querySelector('h2').textContent=H[1];v.querySelector('.ihead p').textContent=H[2]}
  show('vMFiles')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)}
 
