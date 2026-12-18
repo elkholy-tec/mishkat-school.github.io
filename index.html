@@ -535,6 +535,8 @@ html body .stb{box-sizing:border-box}
  html body .home .cta{min-height:88px}
  html body .btn.hb2{min-height:48px}
 }
+#cta2{margin-top:10px}.cta[hidden]{display:none!important}
+/* أحجام خطوط الهيدر */@media (max-width:700px){.top .tt{font-size:13.5px!important;line-height:1.5}.top .tt strong{font-size:22px!important}#brand b{font-size:15px!important}}@media (min-width:701px){.top .tt{font-size:18px!important}}
 </style>
 </head>
 <body>
@@ -562,6 +564,7 @@ html body .stb{box-sizing:border-box}
         <div class="kpis" id="kpis"></div>
         <div id="domList"></div>
         <a class="cta" id="counsel" href="#guide"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 4h6v8h-3l-2 2v-2"/><path d="M17 7h2M17 9h2"/></svg></span><span><b>التوجيه الطلابي</b><span>الخدمات الإرشادية والجلسات والبرامج التوجيهية · ٦٢ شاهداً في ١٠ محاور</span></span></a>
+        <a class="cta" id="cta2" href="#" hidden><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg></span><span><b></b><span></span></span></a>
       </div>
     </div>
   </div>
@@ -743,28 +746,28 @@ function route(){const h=location.hash;let m;
  if(h==='#pri-files')return mfiles('pri');
  if(m=hh.match(/^#ind-(\d+)$/)){if(I[+m[1]])return ind(+m[1])}
  if(m=hh.match(/^#dom-(\d)(?:-(\d))?$/)){if(D[+m[1]]){dom(+m[1]);if(m[2]!=null){const e=document.getElementById('std-'+m[2]);if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),60)}return}}
- if(h==='#guide')return guide();
+ if(hh==='#guide'&&S[st].G)return guide(st);
  show('vHome')}
 
 function gItem(f,d){const ext=f[2],lab=ext==='mp4'?'فيديو':ext==='jpg'?'صورة':'PDF';const t=f[0].replace(/ - (مختصر|كامل)$/,'');const tg=/ - مختصر$/.test(f[0])?'مختصر':/ - كامل$/.test(f[0])?'كامل':'';
  return `<li><a href="${encodeURI(GDIR+d+'/'+f[1]).replace(/#/g,'%23')}" target="_blank" rel="noopener" data-ev><span class="ft ${ext}">${lab}</span><span>${esc(t)}</span>${tg?`<span class="tg">${tg}</span>`:''}</a></li>`}
-function guide(){if(!setStage('sec'))return;$('#gFigs').innerHTML=(S.sec.gfigs||[]).map(([b,t,c])=>`<div class="fig1" style="--c:${c}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');const cs=['#0f4c75','#b08a35','#1f78b4','#9a7a33'];const st=G[0];
+function guide(sg){sg=sg||'sec';if(!setStage(sg))return;{const P=S[sg],v=$('#vGuide'),c=v.querySelector('.crumb'),p=v.querySelector('.ihead p');if(!c.dataset.o){c.dataset.o=c.lastChild.textContent;p.dataset.o=p.textContent}c.lastChild.textContent=P.gh?' · '+P.gh[0]:c.dataset.o;p.textContent=P.gh?P.gh[1]:p.dataset.o;c.querySelector('a').href=sg==='sec'?'#':'#'+sg}$('#gFigs').innerHTML=(S[sg].gfigs||[]).map(([b,t,c])=>`<div class="fig1" style="--c:${c}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');const cs=['#0f4c75','#b08a35','#1f78b4','#9a7a33'];const st=G[0];
  $('#gStart').innerHTML=`<section class="gstart"><h3>⭐ ${esc(st.n)}</h3><ul class="gl">${st.f.map(f=>gItem(f,st.d)).join('')}</ul></section>`;
  $('#gGrid').innerHTML=G.slice(1).map((g,k)=>`<section class="gsec" style="--c:${cs[k%4]}"><h3><i>${ar(k+1)}</i>${esc(g.n)}<small>${ar(g.f.length)} ${g.f.length==1?'شاهد':g.f.length==2?'شاهدان':g.f.length<11?'شواهد':'شاهداً'}</small></h3><ul class="gl">${g.f.map(f=>gItem(f,g.d)).join('')}</ul></section>`).join('');
- setStage('sec');show('vGuide')}
+ setStage(sg);show('vGuide')}
 function setStage(st){if(!S[st]){openLogin(st);return false}
  if(st!==STAGE){STAGE=st;const P=S[st];UI=P.ui||{};if(!P.soon){DIR=P.DIR;FILES=P.FILES;D=P.D;I=P.I;if(P.G){G=P.G;GDIR=P.GDIR}ring()}homeTexts()}
  tabs();const n=UI.hub[0];$('#brand b').textContent=n;$('footer b').textContent=n;return true}
 function tabs(){document.querySelectorAll('.stb').forEach(b=>{const s=b.dataset.stage,on=s===STAGE;b.classList.toggle('on',on);b.classList.toggle('lk',!S[s]);b.setAttribute('aria-pressed',on)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;e.stopPropagation();const st=b.dataset.stage;if(!S[st])return openLogin(st);location.hash=st==='sec'?'':st},true);
 function homeTexts(){const u=UI;
- if(u.eye!=null){$('#hEye').textContent=u.eye;$('#hTitle').innerHTML=u.title;$('#hText').textContent=u.text;const c=$('#counsel');c.href=u.cHref;c.querySelector('b').textContent=u.cB;c.querySelector('b+span').textContent=u.cS}
+ if(u.eye!=null){$('#hEye').textContent=u.eye;$('#hTitle').innerHTML=u.title;$('#hText').textContent=u.text;const c=$('#counsel');c.href=u.cHref;c.querySelector('b').textContent=u.cB;c.querySelector('b+span').textContent=u.cS;const c2=$('#cta2');c2.hidden=!u.c2;if(u.c2){c2.href=u.c2[0];c2.querySelector('b').textContent=u.c2[1];c2.querySelector('b+span').textContent=u.c2[2]}}
  if(u.doc)document.title=u.doc;
  {const w=document.querySelector('#welcome p.big');if(w)w.dataset.t=u.welcome||w.dataset.t}
  setTimeout(()=>dispatchEvent(new Event('resize')),30)}
 function mfiles(sg){const Pm=S[sg||'mid'],F=Pm.FILES,grp=Pm.fg?Pm.fg.map(([n,p])=>[n,F.filter(f=>f.startsWith(p))]):[['ملفات المجالات والخطط',F.filter(f=>!f.includes('/'))],['التراخيص',F.filter(f=>f.startsWith('07-'))],['خطة التحسين والخطط العلاجية لنافس',F.filter(f=>f.startsWith('08-'))],['نماذج الإرشاد الطلابي',F.filter(f=>f.startsWith('09-'))]];
- const nm=f=>f.replace(/^.*\//,'').replace(/\.(pdf|PDF|jpeg)$/,'').replace(/^\d+-/,'').replace(/[-_]/g,' ').trim();
- $('#mfGrid').innerHTML=grp.map((g,k)=>`<section class="gsec" style="--c:${['#0f4c75','#b08a35','#1f78b4','#9a7a33'][k]}"><h3><i>${ar(k+1)}</i>${g[0]}<small>${ar(g[1].length)} ${g[1].length<11?'ملفات':'ملفاً'}</small></h3><ul class="gl">${g[1].map(f=>`<li><a href="${encodeURI(Pm.DIR+f)}" target="_blank" rel="noopener" data-ev><span class="ft${/jpeg$/.test(f)?' jpg':''}">${/jpeg$/.test(f)?'صورة':'PDF'}</span><span>${esc(nm(f))}</span></a></li>`).join('')}</ul></section>`).join('');
+ const nm=f=>f.replace(/^.*\//,'').replace(/\.(pdf|PDF|jpeg)$/,'').replace(/^\d+(-\d+)?[-\s]+/,'').replace(/[-_]/g,' ').trim();
+ $('#mfGrid').innerHTML=grp.map((g,k)=>`<section class="gsec" style="--c:${['#0f4c75','#b08a35','#1f78b4','#9a7a33'][k%4]}"><h3><i>${ar(k+1)}</i>${g[0]}<small>${ar(g[1].length)} ${g[1].length<11?'ملفات':'ملفاً'}</small></h3><ul class="gl">${g[1].map(f=>`<li><a href="${encodeURI(Pm.DIR+f)}" target="_blank" rel="noopener" data-ev><span class="ft${/jpeg$/.test(f)?' jpg':''}">${/jpeg$/.test(f)?'صورة':'PDF'}</span><span>${esc(nm(f))}</span></a></li>`).join('')}</ul></section>`).join('');
  {const v=$('#vMFiles'),H=Pm.fh||['متوسطة المشكاة الأهلية ١٤٤٨هـ','الملفات الداعمة','الخطة التشغيلية وملف الإرشاد الطلابي والتراخيص وخطط التحسين والخطط العلاجية لاختبارات نافس.'],a=v.querySelector('.crumb a');a.href='#'+(sg||'mid');a.textContent=sg==='pri'?'المرحلة الابتدائية':'المرحلة المتوسطة';a.nextSibling.textContent=' · '+H[0];v.querySelector('h2').textContent=H[1];v.querySelector('.ihead p').textContent=H[2]}
  show('vMFiles')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)}
