@@ -1,0 +1,187 @@
+/* VOICE: هادئ ومطمئن، كجلسة إرشاد دافئة — يشجّع دون صخب
+   IDEA: دفتر مراجعة الأخصائي: بطاقات حالات وأسئلة تُقلب وتُعلَّم
+   PICTURE: رأس بملامح جانبية تنمو داخله شبكة عصبية مضيئة وأوراق
+   COLOUR and TYPE: أخضر مزرق عميق + نعناعي + مرجاني للتنبيه؛ Readex Pro للعناوين و IBM Plex Arabic للنص
+   LAYOUT: شاشة دخول مقسومة، رئيسية بمجموعات، اختبار بعمود واحد هادئ */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f1,#0c1a19);--card:light-dark(#ffffff,#132826);--ink:light-dark(#14302e,#e6f2ee);--mute:light-dark(#5b716d,#9db5af);
+--deep:#0f4c4a;--deep2:#0a3634;--mint:light-dark(#d9efe6,#1d3d39);--coral:#ff7a59;--ok:#1f9d6b;--okbg:light-dark(#e3f6ec,#123a2b);--bad:#d9534f;--badbg:light-dark(#fdeceb,#3b1c1b);--line:light-dark(#e3e7e2,#244340);--gold:#e9b949}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.btn{min-height:46px;padding:10px 22px;border-radius:14px;font-weight:700;background:var(--deep);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:var(--deep2)}.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--mint);color:var(--ink)}.btn.cor{background:var(--coral);color:#fff}.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,16px)}
+
+/* login */
+#login{min-height:100vh}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.art{background:radial-gradient(circle at 70% 30%,#1a6b67,#0f4c4a 55%,#082d2b);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;color:#e6f5ef;overflow:hidden}
+.scenes{position:relative;width:min(420px,90%);aspect-ratio:400/380}
+.scenes svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.94) translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.scenes svg.on{opacity:1;transform:none}
+.dots{display:flex;gap:8px;margin-top:14px}
+.dots button{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.35);padding:0;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:#ff7a59}
+.snd{width:42px;height:40px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center}
+.snd.off{background:var(--badbg);border-color:var(--bad)}
+.snd svg{stroke:var(--ink)}.snd.off svg{stroke:var(--bad)}
+.quote{font-family:"Readex Pro";font-size:clamp(19px,2.2vw,24px);text-align:center;max-width:440px;margin-top:18px;min-height:3.2em;transition:opacity .5s}
+.quote small{display:block;font:14px "IBM Plex Sans Arabic";opacity:.75;margin-top:6px}
+.form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.fbox{width:100%;max-width:400px}
+.badge{display:inline-block;background:var(--mint);color:var(--deep);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+:root[data-theme=dark] .badge{color:#8fe0c2}
+.fbox h1{font-size:clamp(30px,4vw,42px)}
+.fbox p{color:var(--mute);margin:10px 0 26px}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}
+.inp{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
+.inp:focus{border-color:var(--deep);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--deep) 18%,transparent)}
+.err{color:var(--bad);font-size:14px;min-height:22px;margin-top:6px}
+.fbox .btn{width:100%;margin-top:6px;font-size:17px}
+.mini{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+@media(max-width:760px){.split{grid-template-columns:1fr}.art{padding:30px 16px 24px}.scenes{width:min(250px,70%)}.quote{font-size:18px}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Readex Pro";font-weight:700;font-size:17px}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--deep);display:grid;place-items:center}
+.top .sp{flex:1}
+.hello{font-size:15px;color:var(--mute)}.hello b{color:var(--ink)}
+.out{min-height:40px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+@media(max-width:520px){.hello{display:none}}
+
+/* home */
+.hero{background:var(--deep);color:#eaf7f2;border-radius:24px;padding:clamp(22px,4vw,40px);margin:24px 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;overflow:hidden}
+.hero h2{font-size:clamp(26px,3.6vw,38px)}
+.hero p{opacity:.85;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st{background:rgba(255,255,255,.09);border-radius:16px;padding:14px;text-align:center}
+.st b{display:block;font:700 clamp(22px,3vw,30px) "Readex Pro"}
+.st span{font-size:13px;opacity:.8}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+.sec h3{font-size:22px}.sec span{color:var(--mute);font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grp{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;text-align:start;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;position:relative}
+.grp.ready:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(15,76,74,.45);border-color:var(--deep)}
+.grp .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grp h4{margin:0;font:700 19px "Readex Pro"}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring b{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:13px}
+.grp p{margin:0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--mint);white-space:nowrap}
+.grp.lock{opacity:.6;cursor:default}
+.soon{font-size:12px;font-weight:700;color:var(--coral)}
+.tip{background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;margin:22px 0}
+.tip .ic{width:42px;height:42px;flex:none;border-radius:12px;background:#fff1ec;display:grid;place-items:center}
+:root[data-theme=dark] .tip .ic{background:#3a2420}
+.tip b{display:block;font-family:"Readex Pro"}
+.tip p{margin:4px 0 0;color:var(--mute)}
+.tip .nx{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--deep);white-space:nowrap;padding:4px}
+:root[data-theme=dark] .tip .nx{color:#8fe0c2}
+
+/* group */
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--mute);margin-top:22px;min-height:40px}
+.gh{margin:6px 0 18px}.gh h2{font-size:clamp(26px,3.5vw,36px)}.gh p{color:var(--mute);margin:6px 0 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mode{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;text-align:start;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.mode:hover{transform:translateY(-3px);border-color:var(--deep)}
+.mode .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--mint)}
+.mode h4{margin:0;font:700 18px "Readex Pro"}.mode p{margin:0;color:var(--mute);font-size:14px}
+.mode .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mode .acts span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;background:var(--mint)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{min-height:38px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
+.fchip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:14px}
+.cell{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;position:relative;font-size:16px}
+.cell.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.cell.fl::after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:middle;margin-inline-end:5px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border-radius:16px;padding:16px;border-inline-start:4px solid var(--deep)}
+.note b{font-family:"Readex Pro";display:block;margin-bottom:4px}.note p{margin:0;font-size:15px;color:var(--mute)}
+
+/* quiz */
+.qwrap{max-width:760px;margin:auto;padding:18px max(4vw,16px) 60px}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qtop .x{min-height:40px;padding:4px 12px;border-radius:10px;font-weight:700;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--mint);overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),#2aa58b);border-radius:99px;transition:width .4s}
+.cnt{font-weight:700;font-size:14px;white-space:nowrap}
+.streak{font-size:13px;font-weight:700;color:var(--coral);white-space:nowrap}
+.qcard{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,34px);margin-top:16px;box-shadow:0 18px 40px -26px rgba(15,76,74,.5);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qnum{font:700 14px "Readex Pro";color:var(--coral)}
+.warn{font-size:12px;padding:3px 10px;border-radius:99px;background:#fff4d6;color:#8a6200}
+:root[data-theme=dark] .warn{background:#3b3115;color:#f3d27a}
+.flag{margin-inline-start:auto;min-height:36px;padding:4px 12px;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid var(--line);white-space:nowrap}
+.flag.on{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+.qtext{font:700 clamp(19px,2.6vw,23px)/1.6 "Readex Pro";margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--deep);transform:translateX(-3px)}
+.opt .l{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--mint);font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.fb{margin-top:18px;border-radius:18px;padding:16px 18px;animation:pop .3s ease}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h4{margin:0 0 4px;font:700 17px "Readex Pro"}.fb.ok h4{color:var(--ok)}.fb.bad h4{color:var(--bad)}
+.fb p{margin:4px 0 0}.fb .ex{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.fb .ex b{font-family:"Readex Pro"}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.kbd{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+@media(max-width:520px){.kbd{display:none}}
+
+/* flashcards */
+.fc{perspective:1400px;margin-top:16px}
+.fci{position:relative;min-height:340px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:clamp(20px,4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--card);box-shadow:0 18px 40px -26px rgba(15,76,74,.5)}
+.face.b{transform:rotateY(180deg);background:var(--deep);color:#eaf7f2}
+.face .hint{font-size:13px;color:var(--mute);margin-top:auto}
+.face.b .hint{color:#a9d6c9}
+.face .ans{font:700 clamp(20px,3vw,26px) "Readex Pro"}
+.fcbtns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* results */
+.res{text-align:center;padding-top:20px}
+.big{width:170px;height:170px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center}
+.big b{width:136px;height:136px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 34px "Readex Pro"}
+.res h2{font-size:clamp(24px,3.4vw,32px)}.res>p{color:var(--mute);margin:8px auto 20px;max-width:520px}
+.resbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wlist{text-align:start;margin-top:28px;display:grid;gap:10px}
+.witem{background:var(--card);border-radius:16px;padding:14px 16px;border-inline-start:4px solid var(--bad)}
+.witem b{font-family:"Readex Pro"}.witem p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.witem .c{color:var(--ok);font-weight:700}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(6,25,24,.55);display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);border-radius:22px;padding:26px;max-width:380px;width:100%;text-align:center;animation:pop .25s}
+.mbox h3{font-size:21px}.mbox p{color:var(--mute)}
+.mbox .resbtns{margin-top:16px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--deep);color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;opacity:0;transition:.35s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
+.credit{display:block;direction:ltr;text-align:center;margin-top:22px;font:500 13px "Readex Pro",sans-serif;letter-spacing:.5px;color:var(--mute)}
+.credit b{color:var(--deep);font-weight:700}
+:root[data-theme=dark] .credit b{color:#8fe0c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .credit b{color:#8fe0c2}}
+footer .credit{margin-top:6px}

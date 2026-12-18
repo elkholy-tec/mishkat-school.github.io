@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الأخصائي النفسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="view on">
+  <div class="split">
+    <div class="art">
+      <div class="scenes" id="scenes">
+      <svg viewBox="0 0 400 380" class="on" role="img" aria-label="رأس بشري تنمو داخله شبكة عصبية مضيئة">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa58b"/><stop offset="1" stop-color="#0a3634"/></linearGradient>
+          <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8f0d6"/><stop offset="1" stop-color="#4fc29a"/></linearGradient>
+        </defs>
+        <circle cx="210" cy="150" r="150" fill="url(#sun)" opacity=".55"/>
+        <ellipse cx="200" cy="362" rx="120" ry="10" fill="#000" opacity=".22"/>
+        <path d="M245 360V300c42-6 52-30 52-56l20-5-13-28c9-6 7-14 4-19 12-14-6-24-6-36 0-62-50-104-112-104-68 0-112 54-106 120 4 48 34 76 56 96v92z" fill="url(#hd)"/>
+        <path d="M245 300c42-6 52-30 52-56l20-5-13-28" fill="none" stroke="#7fe0c0" stroke-width="2" opacity=".6"/>
+        <g stroke="#9ff0d3" stroke-width="2" opacity=".75" fill="none">
+          <path d="M120 140L165 110L215 125L255 105M165 110L175 165L215 125L240 170M120 140L135 195L175 165L210 210L240 170M135 195L210 210"/>
+        </g>
+        <g fill="#ff7a59">
+          <circle cx="120" cy="140" r="7"><animate attributeName="r" values="6;9;6" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="165" cy="110" r="8"/><circle cx="215" cy="125" r="9"><animate attributeName="r" values="8;11;8" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle cx="255" cy="105" r="6"/><circle cx="175" cy="165" r="7"/><circle cx="240" cy="170" r="8"/>
+          <circle cx="135" cy="195" r="6"/><circle cx="210" cy="210" r="7"><animate attributeName="r" values="6;9;6" dur="2.8s" repeatCount="indefinite"/></circle>
+        </g>
+        <g fill="#fff" opacity=".9"><circle cx="213" cy="122" r="2.5"/><circle cx="163" cy="107" r="2"/><circle cx="238" cy="167" r="2"/></g>
+        <g>
+          <path d="M175 52c-6-26 8-44 30-48-2 24-12 40-30 48z" fill="url(#lf)"/>
+          <path d="M178 50c12-20 34-24 52-14-14 16-32 20-52 14z" fill="url(#lf)" opacity=".85"/>
+          <path d="M176 52q2-26 26-44" stroke="#2f8f70" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+
+      <!-- scene 2: جلسة إرشاد -->
+      <svg viewBox="0 0 400 380" role="img" aria-label="أخصائي نفسي يستمع إلى عميل في جلسة إرشاد">
+        <circle cx="200" cy="150" r="150" fill="url(#sun)" opacity=".45"/>
+        <ellipse cx="200" cy="330" rx="170" ry="14" fill="#000" opacity=".22"/>
+        <rect x="40" y="150" width="34" height="150" rx="16" fill="#e8664a"/>
+        <rect x="40" y="235" width="125" height="72" rx="20" fill="#ff7a59"/>
+        <rect x="58" y="305" width="10" height="22" rx="4" fill="#0a3634"/><rect x="140" y="305" width="10" height="22" rx="4" fill="#0a3634"/>
+        <rect x="326" y="150" width="34" height="150" rx="16" fill="#3aa886"/>
+        <rect x="235" y="235" width="125" height="72" rx="20" fill="#4fc29a"/>
+        <rect x="250" y="305" width="10" height="22" rx="4" fill="#0a3634"/><rect x="332" y="305" width="10" height="22" rx="4" fill="#0a3634"/>
+        <rect x="88" y="182" width="56" height="70" rx="24" fill="#e6f5ef"/>
+        <circle cx="116" cy="158" r="24" fill="#ffd7a8"/><path d="M92 152a24 24 0 0 1 48-4c-14-6-30-4-48 4z" fill="#3b2a20"/>
+        <rect x="138" y="206" width="26" height="32" rx="4" fill="#fff" stroke="#0f4c4a" stroke-width="2" transform="rotate(-10 151 222)"/>
+        <path d="M144 214h14M144 221h14M144 228h9" stroke="#0f4c4a" stroke-width="2" transform="rotate(-10 151 222)"/>
+        <rect x="256" y="182" width="56" height="70" rx="24" fill="#b8f0d6"/>
+        <circle cx="284" cy="158" r="24" fill="#f0c08e"/><path d="M260 160c-2-30 46-34 48-6 0-8-10-16-24-16s-24 10-24 22z" fill="#5a3b28"/>
+        <g><ellipse cx="168" cy="92" rx="40" ry="26" fill="#fff"/><path d="M150 112l-6 18 22-12z" fill="#fff"/>
+          <circle cx="154" cy="92" r="4.5" fill="#0f4c4a"><animate attributeName="opacity" values=".3;1;.3" dur="1.5s" repeatCount="indefinite"/></circle>
+          <circle cx="168" cy="92" r="4.5" fill="#0f4c4a"><animate attributeName="opacity" values=".3;1;.3" dur="1.5s" begin=".25s" repeatCount="indefinite"/></circle>
+          <circle cx="182" cy="92" r="4.5" fill="#0f4c4a"><animate attributeName="opacity" values=".3;1;.3" dur="1.5s" begin=".5s" repeatCount="indefinite"/></circle></g>
+        <g><ellipse cx="248" cy="62" rx="32" ry="22" fill="#ffd7a8"/><path d="M262 80l10 16-20-10z" fill="#ffd7a8"/>
+          <path d="M248 72c-14-9-14-20-6-21 4 0 6 3 6 5 0-2 2-5 6-5 8 1 8 12-6 21z" fill="#ff7a59"/></g>
+        <rect x="186" y="280" width="28" height="36" rx="6" fill="#0a3634"/>
+        <path d="M200 282c-20-14-22-36-8-44 6 14 10 28 8 44zM200 282c18-12 26-30 14-42-8 12-14 26-14 42z" fill="url(#lf)"/>
+      </svg>
+
+      <!-- scene 3: مذاكرة وفهم -->
+      <svg viewBox="0 0 400 380" role="img" aria-label="كتاب مفتوح يعلوه مصباح مضيء">
+        <circle cx="200" cy="140" r="130" fill="url(#sun)" opacity=".7"/>
+        <ellipse cx="200" cy="338" rx="150" ry="12" fill="#000" opacity=".22"/>
+        <g stroke="#ffd7a8" stroke-width="5" stroke-linecap="round" opacity=".9">
+          <path d="M200 40v-22M262 66l16-16M138 66l-16-16M290 128h22M110 128H88"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></path>
+        </g>
+        <circle cx="200" cy="128" r="50" fill="#ffd56b"/>
+        <circle cx="185" cy="112" r="14" fill="#fff" opacity=".55"/>
+        <path d="M186 150c0-16 28-16 28 0M192 150v-12l8 8 8-8v12" stroke="#c98a16" stroke-width="3" fill="none"/>
+        <rect x="180" y="172" width="40" height="12" rx="5" fill="#cfe0db"/><rect x="183" y="185" width="34" height="12" rx="5" fill="#a9c2bc"/><rect x="190" y="198" width="20" height="9" rx="4" fill="#7d9a94"/>
+        <path d="M60 270q70-30 140-6v70q-70-24-140 6z" fill="#e6f5ef"/>
+        <path d="M340 270q-70-30-140-6v70q70-24 140 6z" fill="#fff"/>
+        <path d="M200 264v70" stroke="#0f4c4a" stroke-width="3"/>
+        <path d="M80 280q50-16 100-4M80 296q50-16 100-4M80 312q50-16 100-4M220 276q50-12 100 4M220 292q50-12 100 4M220 308q50-12 100 4" stroke="#9fc7bb" stroke-width="3" fill="none"/>
+        <g fill="#fff"><path d="M96 200l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"><animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/></path>
+        <path d="M308 210l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/></path></g>
+      </svg>
+
+      <!-- scene 4: إنجاز وتصنيف -->
+      <svg viewBox="0 0 400 380" role="img" aria-label="وسام نجاح فوق أعمدة تقدم متصاعدة">
+        <circle cx="200" cy="160" r="150" fill="url(#sun)" opacity=".5"/>
+        <ellipse cx="200" cy="336" rx="160" ry="12" fill="#000" opacity=".22"/>
+        <rect x="70" y="250" width="50" height="78" rx="10" fill="#1d7a72"/>
+        <rect x="135" y="210" width="50" height="118" rx="10" fill="#2aa58b"/>
+        <rect x="215" y="170" width="50" height="158" rx="10" fill="#4fc29a"/>
+        <rect x="280" y="120" width="50" height="208" rx="10" fill="#b8f0d6"/>
+        <path d="M80 236l60-40 80-40 90-56" stroke="#ff7a59" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="320;0;0" dur="4s" repeatCount="indefinite"/></path>
+        <path d="M296 84l22 12-6-24z" fill="#ff7a59"/>
+        <g transform="translate(150 30)">
+          <path d="M18 0h24l-6 50H14zM58 0h24l-10 50H52z" fill="#ff7a59"/>
+          <path d="M42 0h16l-4 50h-8z" fill="#e8664a"/>
+          <circle cx="50" cy="82" r="42" fill="#e9b949"/><circle cx="50" cy="82" r="32" fill="#ffd56b"/>
+          <path d="M50 60l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#e9b949"/>
+          <circle cx="36" cy="66" r="8" fill="#fff" opacity=".5"/>
+        </g>
+        <g fill="#ffd7a8"><circle cx="90" cy="120" r="5"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="330" cy="60" r="4"><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="120" cy="70" r="3"><animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/></circle></g>
+      </svg>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="quote" id="lq"></div>
+    </div>
+    <div class="form">
+      <form class="fbox" id="lform" novalidate>
+        <span class="badge">بنك أسئلة التصنيف المهني</span>
+        <h1>منصة الأخصائي النفسي</h1>
+        <p>مراجعة تفاعلية لأسئلة اختبار التصنيف المهني في علم النفس: سؤال بسؤال، مع التفسير فورًا.</p>
+        <label for="nm">اسم الأخصائي/ة</label>
+        <input class="inp" id="nm" autocomplete="name" placeholder="مثال: أ. سارة أحمد" maxlength="40">
+        <div class="err" id="nerr"></div>
+        <button class="btn" type="submit">ابدأ المراجعة</button>
+        <div class="mini">يُحفظ تقدّمك تلقائيًا على هذا الجهاز باسمك</div>
+        <div class="credit">BY Eng : <b>MOHAMED ELKHOLY</b></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOP BAR (app) ============ -->
+<header class="top" id="top" hidden>
+  <div class="wrap">
+    <div class="brand"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="9" r="2.5"/><circle cx="16" cy="7" r="2"/><circle cx="15" cy="15" r="2.5"/><path d="M11 10l3 4M11 8l3-1M16 9v3.5"/></svg></i>منصة الأخصائي النفسي</div>
+    <div class="sp"></div>
+    <div class="hello">مرحباً <b id="hname"></b></div>
+    <button class="snd" id="snd" aria-label="كتم الصوت" title="كتم الصوت"></button>
+    <button class="out" id="logout">خروج</button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="home" class="view">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h2 id="hgreet"></h2>
+        <p id="hmsg"></p>
+      </div>
+      <div class="stats">
+        <div class="st"><b id="s1">0</b><span>سؤال تمت إجابته</span></div>
+        <div class="st"><b id="s2">0%</b><span>نسبة الدقة</span></div>
+        <div class="st"><b id="s3">0</b><span>للمراجعة لاحقًا</span></div>
+      </div>
+    </div>
+    <div class="sec"><h3>مجموعات الأسئلة</h3><span>اختر مجموعة لتبدأ</span></div>
+    <div class="groups" id="groups"></div>
+    <div class="tip">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+      <div><b id="tipT"></b><p id="tipB"></p></div>
+      <button class="nx" id="tipN">معلومة أخرى</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ GROUP ============ -->
+<main id="group" class="view">
+  <div class="wrap">
+    <button class="back" data-go="home">→ الرئيسية</button>
+    <div class="gh"><h2 id="gtitle"></h2><p id="gsub"></p></div>
+    <div class="modes">
+      <button class="mode" id="mQuiz"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f4c4a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><h4>اختبار تفاعلي</h4><p>سؤال بسؤال مع تصحيح وتفسير فوري.</p><span class="acts"><span data-ord="seq">بالترتيب</span><span data-ord="rnd">عشوائي</span></span></button>
+      <button class="mode" id="mCards"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f4c4a" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span><h4>بطاقات المراجعة</h4><p>اقلب البطاقة لترى الإجابة والتفسير، وعلّم ما تحتاج تكراره.</p></button>
+      <button class="mode" id="mWrong"><span class="ic" style="background:#fdeceb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9534f" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><h4>مراجعة أخطائي</h4><p id="wsub">أعد الأسئلة التي أخطأت فيها فقط.</p></button>
+      <button class="mode" id="mFlag"><span class="ic" style="background:#fff4d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><h4>الأسئلة المعلَّمة</h4><p id="fsub">الأسئلة التي علّمتها للمراجعة.</p></button>
+    </div>
+    <div class="sec"><h3>تصفّح حسب المحور</h3><span id="fcount"></span></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="qgrid"></div>
+    <div class="legend"><span><i style="background:var(--okbg);border:1.5px solid var(--ok)"></i>صحيحة</span><span><i style="background:var(--badbg);border:1.5px solid var(--bad)"></i>خاطئة</span><span><i style="background:var(--card);border:1.5px solid var(--line)"></i>لم تُحل</span><span><i style="background:var(--gold);border-radius:50%"></i>معلَّمة</span></div>
+    <div class="sec"><h3>مفاتيح للتذكّر</h3><span>ملخصات سريعة من أسئلة المجموعة</span></div>
+    <div class="notes" id="notes"></div>
+  </div>
+</main>
+
+<!-- ============ QUIZ ============ -->
+<main id="quiz" class="view"><div class="qwrap" id="qbox"></div></main>
+<!-- ============ CARDS ============ -->
+<main id="cards" class="view"><div class="qwrap" id="cbox"></div></main>
+<!-- ============ RESULT ============ -->
+<main id="result" class="view"><div class="qwrap res" id="rbox"></div></main>
+
+<footer id="foot" hidden>منصة الأخصائي النفسي · بنك أسئلة التصنيف المهني<span class="credit">BY Eng : <b>MOHAMED ELKHOLY</b></span></footer>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mt"></h3><p id="mb"></p><div class="resbtns"><button class="btn" id="myes">نعم</button><button class="btn ghost" id="mno">إلغاء</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/questions.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
